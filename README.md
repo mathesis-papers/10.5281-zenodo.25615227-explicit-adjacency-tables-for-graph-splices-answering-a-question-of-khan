@@ -5,13 +5,15 @@
 We answer the splice question of Khan, Hayat and Haidar (arXiv:2612.29991v1, §9, p. 30) for every positive integer k by testing both possible adjacencies to the shared root. A rooted table of at most 7(k+1)^5 rows determines the full k-adjacency table. Grouping rows by their root counts gives a binary merge in O((k+1)^7) operations. The method extends to gluing along a fixed labelled induced subgraph. For locating domination we give a family on which the formula of Darmaji and Saputro overestimates the minimum by an arbitrarily large amount.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25615228](https://doi.org/10.5281/zenodo.25615228)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25615227](https://doi.org/10.5281/zenodo.25615227)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [adjacency-tables-for-graph-splices](https://mathesis-omega-research.apps.chrono-ai.fun/papers/adjacency-tables-for-graph-splices?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Explicit adjacency tables for graph splices: answering a question of Khan, Hayat and Haidar. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/adjacency-tables-for-graph-splices?version=1
+Haobo Ma, Wenlin Zhang (2026). Explicit adjacency tables for graph splices: answering a question of Khan, Hayat and Haidar. Mathesis, version 1. https://doi.org/10.5281/zenodo.25615228
 
 ## Statement progress
 
