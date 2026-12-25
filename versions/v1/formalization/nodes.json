@@ -1,0 +1,127 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:adjacency-tables-for-graph-splices:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ce712dbc81ea7a736bd72788ef6d9a3521a900d6",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ce712dbc81ea7a736bd72788ef6d9a3521a900d6/D5/S3/Combinatorics/Graph/Distances/SpliceAdjacencyTable.lean"
+      },
+      "lineage": "collected:adjacency-tables-for-graph-splices:s1",
+      "macros": {
+        "\\adim": "\\operatorname{adim}",
+        "\\capk": "[#1]_k",
+        "\\ind": "\\mathbf{1}_{\\{#1\\}}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "adjacency-tables-for-graph-splices",
+      "scope": "in_scope",
+      "statement": "Fix an integer $k\\ge1$. Every finite simple graph with a distinguished\nroot has a table of at most $7(k+1)^5$ rows of bounded counts and one\nminimum cost per row. For any two such graphs on disjoint vertex sets,\nthe table of their splice, rooted at the identified vertex, can be\ncomputed from the two tables in $O((k+1)^7)$ arithmetic and comparison\noperations. For each pair of integers $0\\le a,b\\le k$, this table determines\nthe minimum size of a set distinguishing each distinct pair at least $k$\ntimes by adjacency distance, meeting every closed neighbourhood in at\nleast $b$ vertices and having at least $a$ vertices outside every open\nneighbourhood. An impossible minimum is $\\infty$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Explicit adjacency tables for graph splices: answering a question of Khan, Hayat and Haidar",
+      "toolchain": null,
+      "version": 1,
+      "work": "adjacency-tables-for-graph-splices"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:adjacency-tables-for-graph-splices:1:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ce712dbc81ea7a736bd72788ef6d9a3521a900d6",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ce712dbc81ea7a736bd72788ef6d9a3521a900d6/D5/S3/Combinatorics/Graph/Distances/SpliceAdjacencyTable.lean"
+      },
+      "lineage": "collected:adjacency-tables-for-graph-splices:s2",
+      "macros": {
+        "\\adim": "\\operatorname{adim}",
+        "\\capk": "[#1]_k",
+        "\\ind": "\\mathbf{1}_{\\{#1\\}}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "adjacency-tables-for-graph-splices",
+      "scope": "in_scope",
+      "statement": "Let $h,k\\ge1$ be integers. Suppose two finite simple graphs intersect in\nexactly a common set of $h$ labelled vertices, induce the same graph there\nand have no edges between different interiors (the vertices off the\ncommon set). For fixed $h$, their union admits a table with\n$O_h((k+1)^{3h+2+\\binom h2})$ rows, closed under binary union and\ndetermining the minimum size of a $k$-adjacency generator for every\npair of lower bounds $0\\le a,b\\le k$ on its counts outside each open\nneighbourhood and inside each closed neighbourhood, respectively. Two such tables\ncan be combined in $O_h((k+1)^{5h+2+2\\binom h2})$ operations.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Explicit adjacency tables for graph splices: answering a question of Khan, Hayat and Haidar",
+      "toolchain": null,
+      "version": 1,
+      "work": "adjacency-tables-for-graph-splices"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:adjacency-tables-for-graph-splices:1:s3",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "ce712dbc81ea7a736bd72788ef6d9a3521a900d6",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ce712dbc81ea7a736bd72788ef6d9a3521a900d6/D5/S3/Combinatorics/Graph/Distances/SpliceAdjacencyTable.lean"
+      },
+      "lineage": "collected:adjacency-tables-for-graph-splices:s3",
+      "macros": {
+        "\\adim": "\\operatorname{adim}",
+        "\\capk": "[#1]_k",
+        "\\ind": "\\mathbf{1}_{\\{#1\\}}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "adjacency-tables-for-graph-splices",
+      "scope": "in_scope",
+      "statement": "For every integer $m\\ge2$, form a graph from $m$ disjoint triangles\n$x_i a_i b_i$ by adding one new leaf $c_i$ adjacent to $a_i$ in each\nand identifying all $x_i$ as $x$. Its locating-domination number is\n$m+1$, whereas Theorem~1.2 of Darmaji and Saputro \\cite[p.~350]{DS} gives $2m$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Explicit adjacency tables for graph splices: answering a question of Khan, Hayat and Haidar",
+      "toolchain": null,
+      "version": 1,
+      "work": "adjacency-tables-for-graph-splices"
+    }
+  ]
+}

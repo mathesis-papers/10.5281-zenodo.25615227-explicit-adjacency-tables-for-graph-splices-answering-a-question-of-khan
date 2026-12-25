@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25615227-explicit-adjacency-tables-for-graph-splices-answering-a-question-of-khan/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25615227-explicit-adjacency-tables-for-graph-splices-answering-a-question-of-khan/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25615227-explicit-adjacency-tables-for-graph-splices-answering-a-question-of-khan",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25615227-explicit-adjacency-tables-for-graph-splices-answering-a-question-of-khan/",
+  "slides": [],
+  "version": 1,
+  "visualizations": [],
+  "work": "adjacency-tables-for-graph-splices"
+}

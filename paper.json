@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 96345,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "51d6a037ec9fbce0ef51df98469d0d9ad0880f42b78998be028ff94c11405229",
+      "sha256": "51d6a037ec9fbce0ef51df98469d0d9ad0880f42b78998be028ff94c11405229"
+    },
+    "source": {
+      "bytes": 15624,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "b4681cd1cfdd1dac016298a00591428a2bdcfc2b8675bbb6f165ccf454c4d54e",
+      "sha256": "b4681cd1cfdd1dac016298a00591428a2bdcfc2b8675bbb6f165ccf454c4d54e"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We answer the splice question of Khan, Hayat and Haidar (arXiv:2612.29991v1, §9, p. 30) for every positive integer k by testing both possible adjacencies to the shared root. A rooted table of at most 7(k+1)^5 rows determines the full k-adjacency table. Grouping rows by their root counts gives a binary merge in O((k+1)^7) operations. The method extends to gluing along a fixed labelled induced subgraph. For locating domination we give a family on which the formula of Darmaji and Saputro overestimates the minimum by an arbitrarily large amount.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "ce712dbc81ea7a736bd72788ef6d9a3521a900d6",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/ce712dbc81ea7a736bd72788ef6d9a3521a900d6/D5/S3/Combinatorics/Graph/Distances/SpliceAdjacencyTable.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 96345,
+      "sha256": "51d6a037ec9fbce0ef51df98469d0d9ad0880f42b78998be028ff94c11405229",
+      "url": "/api/v1/collected-papers/adjacency-tables-for-graph-splices/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T22:08:47.716519268Z",
+    "record": "adjacency-tables-for-graph-splices",
+    "repository_name": "10.5281-zenodo.25615227-explicit-adjacency-tables-for-graph-splices-answering-a-question-of-khan",
+    "source": {
+      "bytes": 15624,
+      "sha256": "b4681cd1cfdd1dac016298a00591428a2bdcfc2b8675bbb6f165ccf454c4d54e",
+      "url": "/api/v1/collected-papers/adjacency-tables-for-graph-splices/files/source?version=1"
+    },
+    "title": "Explicit adjacency tables for graph splices: answering a question of Khan, Hayat and Haidar",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T22:08:47.716519268Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "adjacency-tables-for-graph-splices"
+  }
+}

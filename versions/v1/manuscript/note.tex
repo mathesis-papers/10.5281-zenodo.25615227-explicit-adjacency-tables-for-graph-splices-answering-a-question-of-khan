@@ -1,0 +1,497 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Explicit adjacency tables for graph splices: answering a question of Khan, Hayat and Haidar},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Graph splices and adjacency dimension; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\adim}{adim}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\capk}[1]{[#1]_k}
+\title{Explicit adjacency tables for graph splices:\\answering a question of Khan, Hayat and Haidar}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer the splice question of Khan, Hayat and Haidar
+(arXiv:2612.29991v1, \S9, p.~30) for every positive integer $k$ by
+testing both possible adjacencies to the shared root. A rooted table
+of at most $7(k+1)^5$ rows determines the full $k$-adjacency table.
+Grouping rows by their root counts gives a binary merge in
+$O((k+1)^7)$ operations. The method extends to gluing along a fixed
+labelled induced subgraph. For locating domination we give a family
+on which the formula of Darmaji and Saputro overestimates the minimum
+by an arbitrarily large amount.
+\end{abstract}
+
+\section{What information must survive a splice?}
+
+Under \textquotedblleft Open questions\textquotedblright, Khan, Hayat and
+Haidar \cite[\S9, p.~30]{K} write,
+\begin{quote}
+Whether other operations admit such a table for every $k$,
+for instance rooted products [38], variants of the corona product [12],
+or the hierarchical, splice and link products [30], remains open.
+\end{quote}
+The numbers refer to the source bibliography. For splices, two tests on rooted tables suffice for every $k$.
+Take disjoint finite simple graphs with one specified root each and
+identify all roots to a single vertex $r$, retaining exactly the factor
+edges. For two graphs this is the operation of Do\v{s}li\'c \cite{D},
+as defined in \cite[p.~79]{T} and \cite[\S2.2, p.~5]{R}.
+For an empty family take just $r$.
+
+In a graph $H$ write $N(x)$ for the open neighbourhood and
+$N[x]=N(x)\cup\{x\}$. The adjacency distance $d(z,x)$ is $0$ for
+$z=x$, $1$ for neighbours and $2$ otherwise. Following Estrada-Moreno,
+Ram\'irez-Cruz and Rodr\'iguez-Vel\'azquez \cite[p.~1]{E}, call
+$S\subseteq V(H)$ a $k$-adjacency generator if, for all distinct $x,y$,
+\[
+ D_S(x,y):=|\{z\in S:d(z,x)\ne d(z,y)\}|\ge k.
+\]
+For integers $0\le a,b\le k$, the entry $\adim_k(H;a,b)$ of the
+$k$-adjacency table \cite[Definition~3.1, p.~6]{K} is the minimum
+size of such a generator satisfying
+\[
+ |S\setminus N(x)|\ge a,\qquad |S\cap N[x]|\ge b
+ \quad\text{for every }x\in V(H).
+\]
+An infeasible entry is $\infty$. A selected target counts in both tests.
+
+For joins and disjoint unions the margins allow composition
+\cite[Corollary~6.1, p.~18]{K}. For splices even the entry $(k,a,b)=(1,0,0)$
+depends on the roots. Splicing two three-vertex paths at endpoints gives
+the path $1,2,3,4,5$. Landmarks $1,3$ give the five vectors
+$(0,2)$, $(1,1)$, $(2,0)$, $(2,1)$, $(2,2)$, and one landmark gives at most three.
+Splicing at the middle vertices gives a star with four leaves. At most one
+leaf may be unselected since two omitted leaves have identical vectors.
+Three selected leaves distinguish one another by their zeros and see the
+centre at distance one and the last leaf at distance two. Thus the same
+unrooted inputs give $2$ and $3$.
+
+\newpage
+\section{A table that can be merged}
+
+The lower bound of Klav\v{z}ar, Rahbarnia and Tavakoli
+\cite[Theorem~2.4, p.~5]{R} concerns shortest-path distance. For adjacency
+distance every nonroot landmark outside a factor sees all its nonroots
+at distance two. This allows us to discard a local selection as soon as
+it fails to separate a pair of nonroots at least $k$ times.
+
+\begin{theorem}\label{main}
+Fix an integer $k\ge1$. Every finite simple graph with a distinguished
+root has a table of at most $7(k+1)^5$ rows of bounded counts and one
+minimum cost per row. For any two such graphs on disjoint vertex sets,
+the table of their splice, rooted at the identified vertex, can be
+computed from the two tables in $O((k+1)^7)$ arithmetic and comparison
+operations. For each pair of integers $0\le a,b\le k$, this table determines
+the minimum size of a set distinguishing each distinct pair at least $k$
+times by adjacency distance, meeting every closed neighbourhood in at
+least $b$ vertices and having at least $a$ vertices outside every open
+neighbourhood. An impossible minimum is $\infty$.
+\end{theorem}
+
+\begin{proof}
+Write $[t]_h=\min(t,h)$, with $[\infty]_h=h$ and empty minimum
+$\infty$. In a rooted graph $(H,r)$ put $X=V(H)\setminus\{r\}$.
+Keep only subsets $S$ with $D_S(x,y)\ge k$ for all distinct $x,y\in X$.
+For each retained set put $e=\ind{r\in S}$ and $U=S\setminus\{r\}$.
+For $x\in X$ let $t_x=\ind{x\in N(r)}$ and $c_x=|U\cap N[x]|$.
+Store the row $(e,n,L,R,M,O,F_0,F_1)$ given by
+\begin{align*}
+ n&=\capk{|U|},\quad
+ L=[|U\cap N(r)|]_{k-e},\quad R=[|U\setminus N(r)|]_{k-e},\\
+ M&=\capk{\min_{x\in X}D_S(r,x)},\qquad
+ O=\capk{\min_{x\in X}|S\setminus N(x)|},\\
+ F_p&=\capk{\min_{x\in X}\bigl(c_x+e|t_x-p|\bigr)}
+ \qquad(p=0,1).
+\end{align*}
+In particular $F_0$ is the capped minimum closed-neighbourhood count
+on $X$. Charge the least $|S|$ realizing the entire row simultaneously.
+Local tables can always be formed by enumerating subsets.
+
+\paragraph{Pairs across the splice.}
+Use subscripts $1,2$ for two factors and choose rows with the same $e$.
+For targets $x\in X_1$ and $y\in X_2$, a nonroot landmark distinguishes
+them precisely when it belongs to the closed neighbourhood of the target
+in its own factor. The root distinguishes them precisely when $t_x\ne t_y$.
+Thus the number of distinguishers in the union is
+\[
+ c_x+c_y+e|t_x-t_y|
+ =\min_{p\in\{0,1\}}\bigl(c_x+e|t_x-p|+c_y+e|t_y-p|\bigr).
+\]
+The triangle inequality gives one direction and $p=t_x$ gives equality.
+For fixed $p$ the two targets can be minimized independently.
+Consequently all cross pairs pass exactly when
+\begin{equation}\label{test}
+ F_{1,0}+F_{2,0}\ge k,\qquad F_{1,1}+F_{2,1}\ge k .
+\end{equation}
+Capping each summand preserves a threshold of $k$, and an empty target
+class gives $k$ in both fields. If both targets are neighbours of a
+selected root, the $p=1$ test removes two spurious contributions.
+For two nonneighbours, the $p=0$ test plays the same role.
+
+\paragraph{The merged row.}
+For rows passing \eqref{test}, keep $e$ and set
+\begin{align*}
+ n&=\capk{n_1+n_2},\quad
+ L=[L_1+L_2]_{k-e},\quad R=[R_1+R_2]_{k-e},\\
+ M&=\capk{\min(M_1+L_2,M_2+L_1)},\\
+ O&=\capk{\min(O_1+n_2,O_2+n_1)},\\
+ F_p&=\min(F_{1,p},F_{2,p})\qquad(p=0,1).
+\end{align*}
+The two nonroot sets are disjoint, so the first line adds their counts.
+For a target in the first factor paired with $r$, exactly the selected
+neighbours of $r$ in the second nonroot set give extra distinctions.
+Since $M_1\ge e$ (a selected root distinguishes itself from every
+nonroot), any contribution above $k-e$ is immaterial. Every selected
+nonroot of the second factor lies outside the target's open neighbourhood
+and none belongs to its closed neighbourhood. Both $c_x$ and $t_x$
+are unchanged. Interchanging the factors gives the other terms.
+A term starting at $k$ stays at $k$ after addition and capping, so the
+formulas include empty target classes.
+
+If the input costs are $w_1,w_2$, offer $w_1+w_2-e$ for the output row
+and keep the cheapest offer. Local minimizers agree on membership of $r$,
+so their union realizes the offer. Conversely, every retained set of the
+splice restricts to retained sets in both factors, since outside nonroots
+cannot distinguish an internal nonroot pair. Their rows pass \eqref{test}
+and produce its row at cost at most its size. Hence every merge gives the
+exact table, in any grouping.
+
+\paragraph{Reading the answer.}
+Minimize the cost over rows satisfying
+\[
+ M=k,\qquad \min(O,e+R)\ge a,\qquad \min(F_0,e+L)\ge b .
+\]
+These test the remaining pairs through $r$, then both margins on nonroots
+and at $r$. The caps at $k-e$ suffice because $r$ contributes $e$ to both
+of its own counts. No qualifying row means $\infty$. The single vertex has
+one row for each $e$, with $n=L=R=0$, $M=O=F_0=F_1=k$ and cost $e$.
+It serves as the empty splice.
+
+\paragraph{Size.}
+For fixed $e$ the five fields $L,R,M,O,F_0$ each have at most $k+1$
+values. Since each target's two scores differ by at most $e$, so do
+their capped minima. Also
+\[
+ 0\le n-\capk{L+R}\le e .
+\]
+Indeed if neither count is truncated there is equality on the left,
+and otherwise $L+R\ge k-e$. Thus $e=0$ gives at most one completion
+of the five fields, and $e=1$ gives at most $3\cdot2$. Indexing by these
+fields, the bit and the two bounded differences permits constant work
+per pair of rows using direct addressing. The faster
+algorithm in \S4 proves the claimed operation bound.
+\end{proof}
+
+\section{Composition for many factors}
+
+For $m\ge1$ supplied tables, $m-1$ merges suffice. Computing
+the initial tables by subset enumeration can take exponential time.
+The operation counts here use unit-cost integer arithmetic and comparisons.
+
+To see the equivalent simultaneous formula, choose one row per factor
+with a common $e$ and impose \eqref{test} on every pair of factors.
+With subscripts indexing the rows, minimize
+\[
+ e+\sum_i(w_i-e)
+\]
+subject also to
+\begin{align*}
+ M_i+\sum_{j\ne i}L_j&\ge k,&
+ O_i+\sum_{j\ne i}n_j&\ge a,& F_{i,0}&\ge b \qquad\text{for each }i,\\
+ e+\sum_i R_i&\ge a,& e+\sum_i L_i&\ge b .
+\end{align*}
+Indeed, each merge takes the smaller $F_p$ for each $p$, so a test
+between two groups is equivalent to all tests between their factors.
+Each mixed pair and each nonroot outside count receives the indicated
+contribution from every other factor, while each root count adds $e$
+once. For the empty family take either bit and empty sums. For every integer budget $B\ge0$, a feasible set of size at most $B$
+therefore exists exactly when the displayed cost is at most $B$ for
+some such choice of rows.
+
+\newpage
+\section{A faster merge}
+
+Put $q=k+1$. Scanning all pairs of rows costs $O(q^{10})$ operations.
+The following method exploits a difference between addition and minimum
+in the recurrence. Once we fix the counts that are added, it suffices to
+know which side attains each minimum.
+
+\paragraph{Blocks.}
+Group the rows of each input by $(e,n,L,R,\delta)$, where
+$\delta=F_1-F_0$. The bounds in \S2 give $O(q^2)$ blocks per input.
+Take a pair of blocks with common $e$. The output $n,L,R$ are now fixed.
+For $i=1,2$, with $j=3-i$, reindex each row in block $i$ by
+\[
+  s_i=[M_i+L_j]_k,\qquad t_i=[O_i+n_j]_k,\qquad u_i=F_{i,0}.
+\]
+At each triple store the least cost, using $\infty$ for a missing triple.
+Here $F_{i,1}=u_i+\delta_i$. Prepare eight copies of the array, one for
+each choice of coordinates to be queried by a lower bound. Along every
+such coordinate replace entries by suffix minima, scanning from $k$
+down to zero. Each scan minimizes over one further coordinate, so a
+query with equality or a lower bound on each coordinate takes one lookup.
+The total preparation per block pair costs $O(q^3)$ operations.
+
+\paragraph{Queries.}
+Try each output $(M,O,F_0,F_1)=(s,t,u,v)$ with $|v-u|\le e$.
+There are at most $3q^3$ choices. Assign each of these four minima to
+one of the two sides, allowing ties in either direction. For $s_i$ and
+$t_i$ require equality to the proposed value on the assigned side and
+a lower bound by that value on the other. Apply the same rule to $u_i$
+and $u_i+\delta_i$, with one extra constraint on the other side as shown below.
+\[
+\begin{array}{c|cc}
+ &\text{assigned side }i&\text{other side }j\\ \hline
+ u&u_i=u&u_j\ge\max(u,k-u)\\
+ v&u_i+\delta_i=v&u_j+\delta_j\ge\max(v,k-v).
+\end{array}
+\]
+The terms $k-u$ and $k-v$ impose \eqref{test} exactly. Subtracting
+the fixed offsets leaves either a single equality or a lower bound
+on each $u_i$, unless the conditions conflict. Discard conflicts and
+out-of-range equalities, clip negative lower bounds to zero and treat
+bounds above $k$ as impossible.
+
+Now the two queries are independent. Add their minimum costs and
+subtract $e$, ignoring infinite answers. Every finite offer realizes
+the proposed output, and every admissible pair occurs for at least
+one of the sixteen assignments. Taking the least offer therefore gives
+the exact row cost. This costs $O(q^3)$ per block pair, or $O(q^7)$
+overall. The arrays can be reused, so $O(q^5)$ space suffices including
+the input and output tables.
+
+\paragraph{All margins at once.}
+For each row with $M=k$ enter its cost at
+$(\min(O,e+R),\min(F_0,e+L))$ in a $q$-by-$q$ array, keeping minima.
+A suffix scan on both axes gives precisely the least cost meeting
+each pair of lower bounds. Thus reading all entries costs $O(q^5)$.
+For $m\ge1$ supplied tables the total is $O((m-1)q^7+q^5)$ operations.
+
+\paragraph{Relation to finite-state methods.}
+Abstract finiteness for fixed $k$ already follows from Bodlaender
+et al.\ \cite[Definitions~2.3, 2.17, 3.1 and Lemma~3.2]{B}.
+For a fixed labelled boundary, mark the selected set. Each threshold
+is expressible in first-order logic with this predicate by quantifying
+distinct witnesses. Intersect the finitely many equivalences for the
+margin pairs and record which boundary vertices are selected. Equivalent
+marked pieces remain interchangeable under gluing, since further pieces
+can be grouped into the context. Keeping a cheapest selection per class
+thus suffices. The explicit counts above give polynomial bounds in $k$.
+
+\newpage
+\section{Several shared vertices}
+
+The same calculation works when the common root is replaced by a
+labelled set. It is enough to compare the adjacency patterns on the
+\emph{selected} part of that set.
+
+\begin{corollary}\label{boundary}
+Let $h,k\ge1$ be integers. Suppose two finite simple graphs intersect in
+exactly a common set of $h$ labelled vertices, induce the same graph there
+and have no edges between different interiors (the vertices off the
+common set). For fixed $h$, their union admits a table with
+$O_h((k+1)^{3h+2+\binom h2})$ rows, closed under binary union and
+determining the minimum size of a $k$-adjacency generator for every
+pair of lower bounds $0\le a,b\le k$ on its counts outside each open
+neighbourhood and inside each closed neighbourhood, respectively. Two such tables
+can be combined in $O_h((k+1)^{5h+2+2\binom h2})$ operations.
+\end{corollary}
+
+\begin{proof}
+Write $B$ for the common set, $X$ for an interior and $S=T\cup U$
+for a selection with $T\subseteq B$, $U\subseteq X$. Retain the labelled
+graph on $B$ once per table. Keep $S$ if
+it distinguishes all distinct interior pairs at least $k$ times. Record $T$,
+and cap all the following counts at $k$. For $z\in B$ record
+$L_z=|U\cap N(z)|$, $R_z=|U\setminus N(z)|$ and
+$M_z=\min_{x\in X}D_S(z,x)$. For each unordered pair $z,z'\in B$
+record $P_{zz'}=D_U(z,z')$. Retain $O$ as before and, for each $A\subseteq T$,
+store
+\[
+ F_A=\left[\min_{x\in X}
+  \bigl(|U\cap N[x]|+|(N(x)\cap T)\mathbin{\triangle}A|\bigr)\right]_k .
+\]
+Here $\triangle$ denotes symmetric difference. Store the least $|S|$
+for each row. Any $z\in B$ gives $[|U|]_k=[L_z+R_z]_k$.
+
+Combine rows agreeing on $T$. For two interior targets from opposite
+sides the shared distinguishers are exactly the symmetric difference
+of their patterns on $T$. Its size is the minimum sum of the two
+distances to a common pattern $A$, by the triangle inequality and
+equality at either pattern. Thus require $F_{1,A}+F_{2,A}\ge k$
+for every $A$. Add $L,R,P$ coordinatewise, take minima for each $F_A$,
+and use the previous rule for $O$ and for each $M_z$ with its own
+$L_z$. Indeed an outside interior landmark distinguishes $z$ from
+an inside target exactly when adjacent to $z$. Add the two costs and subtract $|T|$.
+As before, restriction preserves interior pairs and union realizes
+every offer.
+
+Require all $M_z=k$ and $P_{zz'}+D_T(z,z')\ge k$ for every boundary
+pair. Test the two interior margins with $O,F_\varnothing$ and at
+each $z$ with $R_z+|T\setminus N(z)|$ and $L_z+|T\cap N[z]|$.
+These exhaust the pairs and targets.
+
+Put $q=k+1$. Each $F_A-F_\varnothing$ lies between $-h$ and $h$,
+since changing the pattern affects at most $h$ terms per target.
+Fixing $T$, these offsets and $L,R,P$ gives $O_h(q^{2h+\binom h2})$
+blocks. Within a block the $h$ mixed minima, $O$ and $F_\varnothing$
+give $q^{h+2}$ possible indices, proving the row bound. The same suffix
+queries apply in $h+2$ dimensions. Guess all output offsets and assign
+each minimum to a side. Every $F_A$ constraint again reduces to an
+equality or a lower bound on $F_\varnothing$ in each input. The number
+of guesses and assignments per index depends only on $h$. Each block
+pair therefore costs $O_h(q^{h+2})$, giving the stated exponent.
+\end{proof}
+
+For locating domination, Chakraborty et al.\ \cite[Definitions~17--18
+and Lemma~19, p.~23:17]{C} already subtract the selected bag size
+at a join node of a tree decomposition. Here the tests indexed by
+$A$ handle all multiplicities and both margins.
+
+\newpage
+\section{Locating domination at a common vertex}
+
+Write $\lambda(H)=\adim_1(H;0,1)$, the locating-domination number
+\cite[p.~6]{K}. Indeed, selected vertices have unique zeros in their
+distance vectors. The remaining vertices $v$ must have distinct, nonempty
+traces $N(v)\cap S$ on the selection $S$. Call such an $S$ a
+locating-dominating set.
+
+Darmaji and Saputro \cite[Theorem~1.2, p.~350]{DS} give a formula for
+the splice $G$ of $n\ge2$ connected simple graphs $H_i$ at $x$.
+With $t_{\mathcal A}$ and $t_{\mathcal E}$ counting factors of the
+indicated types at $x$, the second branch reads
+\[
+ \lambda(G)=t_{\mathcal A}+t_{\mathcal E}
+       +\sum_{i=1}^n(\lambda(H_i)-1)
+       \quad\text{if }t_{\mathcal E}\ge1.
+\]
+For a connected splice with at least two vertices,
+Theorem~\ref{main} gives the exact minimum with $k=1$, $a=0$
+and $b=1$. The two formulas differ even for identical factors.
+
+\begin{proposition}
+For every integer $m\ge2$, form a graph from $m$ disjoint triangles
+$x_i a_i b_i$ by adding one new leaf $c_i$ adjacent to $a_i$ in each
+and identifying all $x_i$ as $x$. Its locating-domination number is
+$m+1$, whereas Theorem~1.2 of Darmaji and Saputro \cite[p.~350]{DS} gives $2m$.
+\end{proposition}
+
+\begin{proof}
+Omit subscripts for one factor $H$. A singleton selection can give only
+one nonempty trace, so $\lambda(H)\ge2$. The minimum sets containing
+$x$ are exactly $\{x,a\}$ and $\{x,c\}$. The first gives $b,c$ the
+traces $\{x,a\},\{a\}$ and the second gives $a,b$ the traces
+$\{x,c\},\{x\}$. The pair $\{x,b\}$ leaves $c$ undominated.
+
+By the classification in \cite[pp.~349--350]{DS}, type $\mathcal A_x$
+means that no minimum set contains $x$. For either minimum set $W$
+containing $x$, the singleton $D=W\setminus\{x\}$ fails to locate
+and dominate the three-vertex path $H-x$. Both types
+$\mathcal B_x,\mathcal C_x$ require such a set on $H-x$, so neither applies. Moreover, a neighbour $y$ of $x$ satisfies
+$N(y)\cap D=\varnothing$ in each case. Take $y=a$ for $D=\{a\}$ and
+$y=b$ for $D=\{c\}$. Type $\mathcal D_x$ requires every neighbour of $x$ to meet $D$ in its open neighbourhood for some such $W$. Thus neither choice qualifies,
+and every factor has type $\mathcal E_x$. The displayed branch gives
+$m+m(2-1)=2m$.
+
+In the splice, select $x$ and all $a_i$. The traces of $b_i,c_i$ are
+$\{x,a_i\},\{a_i\}$, all distinct. Conversely, dominating each $c_i$
+requires $a_i$ or $c_i$. With just $m$ selections, neither $x$ nor
+any $b_i$ is selected. Dominating $b_i$ now forces $a_i$, so $b_i$
+and $c_i$ have the same trace. This proves the lower bound.
+\end{proof}
+
+The distinction occurs in the collision argument of
+\cite[Lemma~3.2, p.~358]{DS}. For $D=\{a\}$ the witness $y=a$ belongs
+to $W$. Equality of open-neighbourhood traces gives a collision only
+when both vertices being compared lie outside the selection.
+
+\newpage
+\section{Why both tests are necessary}
+
+Take $k=1$, $a=b=0$ and two factors each with a root and one other
+vertex. Select just the common root. In either factor the root distinguishes
+itself from the other vertex, so the mixed test passes. In the table below
+an edge means the two vertices of that factor are adjacent.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Factors & $F_{1,0}+F_{2,0}$ & $F_{1,1}+F_{2,1}$ & Cross pair distinguished?\\
+\midrule
+Two edges & 2 & 0 & No\\
+Two edgeless graphs & 0 & 2 & No\\
+One of each & 1 & 1 & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, with no selected nonroots each score is $|t_x-p|$. In the
+last row the root gives the three vertices distances $0,1,2$. The
+first two rows show that either inequality alone can accept a pair
+with no distinguisher.
+
+\paragraph{Proofs and computation.}
+In \href{https://github.com/the-omega-institute/trureturing/blob/ce712dbc81ea7a736bd72788ef6d9a3521a900d6/D5/S3/Combinatorics/Graph/Distances/SpliceAdjacencyTable.lean}{\texttt{SpliceAdjacencyTable.lean}},
+\texttt{budget\_iff} proves the budget equivalence and
+\texttt{adjacencyEntry\_eq\_tableEntry} proves the simultaneous formula
+including infinity. The
+\href{https://github.com/the-omega-institute/trureturing/blob/ce712dbc81ea7a736bd72788ef6d9a3521a900d6/D5/S3/Combinatorics/Graph/Distances/RootedProductAdjacencyTable.lean}{\texttt{RootedProductAdjacencyTable.lean} definitions}
+retain the within-nonroot minimum and both external tests at the root.
+Here the first must equal $k$, and both root tests count the same
+$e+L$ after capping, since the root sees itself at distance zero.
+The binary recurrence, complexity bounds, extension and examples
+have written proofs. The accompanying \texttt{check.py} compares
+merged rows with subset enumeration for $1\le k\le4$ on small graphs.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{B} H.~L. Bodlaender, F.~V. Fomin, D. Lokshtanov, E. Penninkx,
+S. Saurabh and D.~M. Thilikos, \emph{(Meta) Kernelization},
+\href{https://arxiv.org/abs/0904.0727v3}{arXiv:0904.0727v3} (2013).
+\bibitem{C} D. Chakraborty, F. Foucaud, D. Majumdar and P. Tale,
+\emph{Tight (Double) Exponential Bounds for Identification Problems:
+Locating-Dominating Set and Test Cover},
+\href{https://arxiv.org/abs/2402.08346v5}{arXiv:2402.08346v5} (2026).
+\bibitem{DS} Darmaji and S.~W. Saputro, \emph{On locating-dominating set of
+subgraph-amalgamation graphs},
+\href{https://doi.org/10.5614/ejgta.2026.14.2.7}{Electron. J. Graph Theory Appl.
+\textbf{14} (2026), no.~2, 347--361}.
+\bibitem{D} T. Do\v{s}li\'c, \emph{Splices, links, and their valence-weighted Wiener polynomials},
+Graph Theory Notes of New York \textbf{48} (2005), 47--55.
+\bibitem{E} A. Estrada-Moreno, Y. Ram\'irez-Cruz and J.~A. Rodr\'iguez-Vel\'azquez,
+\emph{On the adjacency dimension of graphs},
+\href{https://arxiv.org/abs/1501.04647v2}{arXiv:1501.04647v2} (2015).
+\href{https://doi.org/10.2298/AADM151109022E}{Appl. Anal. Discrete Math. \textbf{10} (2016), 102--127}.
+\bibitem{K} Murad ul Islam Khan, Sakander Hayat and Ghulam Haidar,
+\emph{The $k$-metric dimension of joins and lexicographic products of graphs},
+\href{https://arxiv.org/abs/2612.29991v1}{arXiv:2612.29991v1} (2026).
+\bibitem{R} S. Klav\v{z}ar, F. Rahbarnia and M. Tavakoli,
+\emph{Some binary products and integer linear programming for computing $k$-metric dimension of graphs},
+\href{https://arxiv.org/abs/2101.10012v2}{arXiv:2101.10012v2} (2021).
+\href{https://doi.org/10.1016/j.amc.2021.126420}{Appl. Math. Comput. \textbf{409} (2021), 126420}.
+\bibitem{T} M. Tavakoli, F. Rahbarnia and A.~R. Ashrafi,
+\emph{Further results on distance-balanced graphs},
+\href{https://www.scientificbulletin.upb.ro/static/pdfs/rez775_569950.pdf}{U.P.B. Sci. Bull., Series A \textbf{75} (2013), no.~1, 77--84}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
